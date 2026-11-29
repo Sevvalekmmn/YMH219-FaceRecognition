@@ -374,6 +374,11 @@ public sealed class MainForm : Form
         }
 
         var (label, score) = prediction.Value;
+        if (score < 45)
+        {
+            return ("Bilinmeyen", Color.FromArgb(230, 150, 30));
+        }
+
         var color = score >= 55 ? Color.FromArgb(46, 204, 113) : Color.FromArgb(230, 150, 30);
         return ($"{label}  %{score:0}", color);
     }
@@ -389,9 +394,15 @@ public sealed class MainForm : Form
             foreach (var face in _lastFaces)
             {
                 var prediction = _recognition.Predict(_lastFrame, face);
-                _resultList.Items.Add(prediction is null
-                    ? "Tahmin: bilinmeyen"
-                    : $"Tahmin: {prediction.Value.Label}  (guven %{prediction.Value.Score:0})");
+                if (prediction is null || prediction.Value.Score < 45)
+                {
+                    _resultList.Items.Add("Tahmin: bilinmeyen");
+                }
+                else
+                {
+                    _resultList.Items.Add(
+                        $"Tahmin: {prediction.Value.Label}  (guven %{prediction.Value.Score:0})");
+                }
             }
         }
         else if (faceCount > 0)
