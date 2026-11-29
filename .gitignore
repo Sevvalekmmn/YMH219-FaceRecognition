@@ -1,0 +1,25 @@
+## Build sonuclari
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Test / coverage
+TestResults/
+[Cc]overage*/
+
+## NuGet
+*.nupkg
+packages/
+
+## OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+## IDE
+.idea/
+.vscode/
