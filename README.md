@@ -107,6 +107,6 @@ izinsiz takibi için kullanılmaz.
 
 ## Öğrenci Bilgileri
 
-- **Ad Soyad:** _(doldurulacak)_
-- **Öğrenci No:** _(doldurulacak)_
+- **Ad Soyad:** Şevval Ekmen
+- **Öğrenci No:** 250541080
 - **Ders:** YMH 219 - Nesne Tabanlı Programlama
